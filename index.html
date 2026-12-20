@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>POD Profit & Offsite Ads Calculator for Print-on-Demand Sellers</title>
+    <meta
+      name="description"
+      content="Free calculator for print-on-demand sellers: Etsy fees, Offsite Ads 12%/15% with the $100 cap, profit floors, minimum price, and a paste-in tag check."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <p class="eyebrow">Free static calculator · no account · no backend</p>
+        <h1>POD Profit & Offsite Ads Calculator for Print-on-Demand Sellers</h1>
+        <p class="lede">
+          Type a listing price, buyer shipping, and supplier landed cost. See normal net,
+          Offsite Ads net, a pass/fail floor check, and the minimum price that clears both
+          floors. Then paste tags to check Etsy’s 13-tag and 20-character limits.
+        </p>
+        <div class="nav">
+          <a class="btn" id="storeLink" href="https://chromewebstore.google.com/detail/PLACEHOLDER">Check it inside Chrome while you list</a>
+          <a class="btn secondary" href="./privacy.html">Privacy policy</a>
+        </div>
+        <p class="lede">Not affiliated with Etsy, Inc. Fee defaults last checked <strong>2026-12-20</strong>.</p>
+      </header>
+
+      <div class="layout">
+        <section class="card">
+          <h2>Profit and Offsite Ads</h2>
+          <div class="grid">
+            <label>Item price <input id="itemPrice" type="number" min="0" step="0.01" value="24.00" /></label>
+            <label>Shipping charged <input id="shippingCharged" type="number" min="0" step="0.01" value="4.99" /></label>
+            <label>Discount % <input id="discountPercent" type="number" min="0" max="100" step="0.1" value="0" /></label>
+            <label>Offsite Ads rate
+              <select id="shopTier">
+                <option value="standard">15% · shop under $10k / year</option>
+                <option value="high">12% · shop at $10k+</option>
+              </select>
+            </label>
+            <label>Supplier production <input id="productionCost" type="number" min="0" step="0.01" value="8.50" /></label>
+            <label>Supplier shipping <input id="supplierShipping" type="number" min="0" step="0.01" value="4.50" /></label>
+            <label>Other costs <input id="otherCosts" type="number" min="0" step="0.01" value="0" /></label>
+            <label>Target net <input id="targetNet" type="number" step="0.01" value="8.00" /></label>
+            <label>Normal sale floor <input id="floorNormal" type="number" step="0.01" value="5.00" /></label>
+            <label>Offsite Ads floor <input id="floorOffsite" type="number" step="0.01" value="0.00" /></label>
+          </div>
+          <div id="verdict" class="verdict">Enter values to calculate.</div>
+          <dl class="results">
+            <div><dt>Landed cost</dt><dd id="outLanded">—</dd></div>
+            <div><dt>Order total</dt><dd id="outOrder">—</dd></div>
+            <div><dt>Listing fee</dt><dd id="outListing">—</dd></div>
+            <div><dt>Transaction fee</dt><dd id="outTxn">—</dd></div>
+            <div><dt>Payment processing</dt><dd id="outProc">—</dd></div>
+            <div><dt>Offsite Ads fee</dt><dd id="outAds">—</dd></div>
+            <div><dt>Normal net</dt><dd id="outNormal">—</dd></div>
+            <div><dt>Offsite Ads net</dt><dd id="outOffsite">—</dd></div>
+            <div><dt>Minimum price for floors</dt><dd id="outMinPrice">—</dd></div>
+            <div><dt>Price for target net</dt><dd id="outTargetPrice">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>Paste-in tag check</h2>
+          <label>Live or draft tags
+            <textarea id="liveTags" placeholder="One tag per line, or comma-separated"></textarea>
+          </label>
+          <label>Approved tags
+            <textarea id="approvedTags" placeholder="Optional approved 13-tag list"></textarea>
+          </label>
+          <p id="tagCount">0 / 13 tags</p>
+          <p id="diffStatus">Paste approved tags to compare.</p>
+          <ul id="tagIssues" class="issues"></ul>
+          <div id="diffLists"></div>
+          <p>
+            The Chrome extension adds saved cost presets, an approved-tag library per design,
+            sale scenarios, check history, and an editable fee table. Those extras are Pro.
+            The calculator and paste-in tag check on this page stay free.
+          </p>
+        </section>
+      </div>
+
+      <section class="faq">
+        <h2>How the Offsite Ads fee works</h2>
+        <p>
+          Etsy charges an Offsite Ads fee only when an order is attributed to an Offsite Ad.
+          Shops that have always made less than $10,000 in a consecutive 365-day period pay
+          15% on attributed orders and can opt out while they stay under that threshold.
+          After a shop reaches $10,000, the rate is 12% and participation is required.
+          The fee is a percentage of the order total, and Etsy caps the Offsite Ads fee on
+          any single attributed order at $100. This calculator shows the attributed-order
+          case so you can see whether that sale still clears your floor.
+        </p>
+        <p>
+          Source: Etsy Fees & Payments Policy and Etsy Help, “How Etsy’s Offsite Ads Work.”
+          Defaults on this page were last checked on 2026-12-20 against the policy page dated
+          October 5, 2026. Confirm current rates in your payment account before you publish.
+        </p>
+        <h2>What this page does not model</h2>
+        <p>
+          US sales tax, currency conversion, Etsy Ads, regulatory operating fees, and
+          country-specific processing rates are outside v1. Payment processing is estimated
+          as 3% + $0.25 on item plus shipping.
+        </p>
+      </section>
+
+      <footer>
+        POD Profit & Tag Check for Etsy. Calculations run in your browser.
+        Chrome Web Store URL is a placeholder until the listing is published.
+      </footer>
+    </div>
+
+    <script src="./js/fees.js"></script>
+    <script src="./js/calculator.js"></script>
+    <script src="./js/tags.js"></script>
+    <script src="./calculator.js"></script>
+  </body>
+</html>
